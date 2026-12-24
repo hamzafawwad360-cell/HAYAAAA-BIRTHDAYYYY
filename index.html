@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haya Day!!! ✿</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bungee&family=DM+Mono:wght@400;500&family=Fredoka:wght@400;500;600;700&family=Patrick+Hand&family=Permanent+Marker&display=swap');
+
+    :root {
+      --ink: #24202b;
+      --cream: #fff6df;
+      --pink: #ff9fbd;
+      --orange: #ffb45e;
+      --lilac: #b9a5ff;
+      --green: #b9d9a8;
+      --blue: #a9d8e9;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, #ffd2df 0 9%, transparent 10%),
+        radial-gradient(circle at 88% 22%, #d6caff 0 11%, transparent 12%),
+        linear-gradient(135deg, #fff3d9, #f9dce7 48%, #dcecff);
+      font-family: 'Fredoka', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button { font: inherit; cursor: pointer; color: inherit; }
+    .page { width: min(1120px, 92%); margin: auto; padding: 22px 0 70px; }
+    .topline {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      font: 12px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 1.5px;
+    }
+    .tiny-sticker {
+      display: inline-block; background: var(--green); border: 2px solid var(--ink);
+      padding: 7px 12px; border-radius: 4px; transform: rotate(-3deg); box-shadow: 3px 3px 0 var(--ink);
+    }
+    .hero {
+      position: relative; margin: 42px auto 30px; padding: clamp(28px, 6vw, 70px);
+      background: var(--cream); border: 2px solid var(--ink); border-radius: 5px 28px 8px 24px;
+      box-shadow: 9px 10px 0 var(--ink); transform: rotate(-.5deg); max-width: 900px;
+    }
+    .hero:after {
+      content: '✿'; position: absolute; right: 25px; top: -35px; font-size: 64px;
+      color: #ed6f9b; transform: rotate(17deg);
+    }
+    .eyebrow { font: 13px 'DM Mono', monospace; background: var(--orange); display: inline-block; padding: 6px 10px; transform: rotate(2deg); }
+    h1 { font-size: clamp(48px, 10vw, 108px); line-height: .88; letter-spacing: -7px; margin: 22px 0 18px; font-family: 'Bungee', 'Fredoka', sans-serif; font-weight: 400; }
+    h1 span { color: #e65f91; text-shadow: 3px 3px 0 #ffd0df; }
+    .hero p { max-width: 570px; font-size: clamp(16px, 2.5vw, 20px); line-height: 1.55; }
+    .scribble { font-family: 'Patrick Hand', cursive; font-size: 25px; color: #7459bd; transform: rotate(-4deg); display: inline-block; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+    .btn {
+      border: 2px solid var(--ink); background: var(--pink); padding: 12px 17px;
+      box-shadow: 4px 4px 0 var(--ink); border-radius: 4px; font-weight: 800;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translate(3px, 3px) rotate(-1deg); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.alt { background: var(--blue); }
+    .btn.green { background: var(--green); }
+
+    .section-title { display: flex; align-items: center; gap: 12px; margin: 58px 0 18px; }
+    .section-title h2 { font-family: 'Bungee', 'Fredoka', sans-serif; font-weight: 400; font-size: clamp(27px, 5vw, 42px); margin: 0; letter-spacing: -2px; }
+    .section-title span { font: 12px 'DM Mono', monospace; background: #fff; padding: 6px 9px; border: 1px dashed var(--ink); transform: rotate(2deg); }
+    .chaos-note {
+      background: #d8f0d0; border: 2px solid var(--ink); padding: 15px 18px;
+      width: min(440px, 100%); margin: 0 0 24px auto; transform: rotate(1.5deg);
+      font-family: 'Patrick Hand', cursive; font-size: 22px;
+    }
+    .featured-together {
+      width: min(440px, 72%);
+      margin: 26px auto 34px;
+      padding: 10px 10px 14px;
+      background: #fff2ad;
+      border: 2px solid var(--ink);
+      box-shadow: 8px 9px 0 var(--ink);
+      transform: rotate(-1.2deg);
+      text-align: center;
+      position: relative;
+    }
+    .featured-together img {
+      display: block; width: 100%; aspect-ratio: 3 / 2;
+      object-fit: cover; object-position: center 48%;
+      border: 1px solid #ddd;
+      background: linear-gradient(135deg,#ffc0d2,#b9a5ff);
+    }
+    .featured-together p {
+      font: 22px 'Patrick Hand', cursive;
+      margin: 11px 3px 0;
+    }
+    .featured-together small {
+      display: block; margin-top: 4px;
+      font: 10px 'DM Mono', monospace; color: #777;
+    }
+    .gallery {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 17px; align-items: start;
+    }
+    .photo-card {
+      background: #fff; padding: 10px 10px 17px; border: 2px solid var(--ink);
+      box-shadow: 5px 6px 0 rgba(36,32,43,.85); transition: transform .2s;
+    }
+    .photo-card:nth-child(1) { grid-column: span 4; margin: 8px 0 0 2%; transform: rotate(-2deg); }
+    .photo-card:nth-child(2) { grid-column: span 4; margin: 28px 0 0 3%; transform: rotate(2deg); }
+    .photo-card:nth-child(3) { grid-column: span 4; margin: 2px 2% 0 0; transform: rotate(1.5deg); }
+    .photo-card:nth-child(4) { grid-column: span 5; margin: 22px 0 0 3%; transform: rotate(1.8deg); }
+    .photo-card:nth-child(5) { grid-column: span 3; margin: 4px 0 0 4%; transform: rotate(-2.5deg); }
+    .photo-card:nth-child(6) { grid-column: span 4; margin: 28px 3% 0 0; transform: rotate(2.5deg); }
+    .photo-card:nth-child(7) { grid-column: span 5; margin: 4px auto 0; width: 100%; transform: rotate(-1deg); }
+    .photo-card:nth-child(1) img { object-fit: contain; aspect-ratio: 3 / 4; object-position: center; background: #ffe7ef; }
+    .photo-card:nth-child(7) img { aspect-ratio: 4 / 3; object-fit: contain; object-position: center; background: #f8e7f0; }
+    .photo-card:hover { transform: rotate(0) scale(1.035); z-index: 2; }
+    .photo-card img { display: block; width: 100%; aspect-ratio: 1 / 1.05; object-fit: cover; background: linear-gradient(135deg, #ffc0d2, #b9a5ff, #ffcf8d); border: 1px solid #ddd; }
+    .photo-card p { font: 19px 'Patrick Hand', cursive; margin: 10px 3px 0; }
+    .photo-card small { font: 10px 'DM Mono', monospace; color: #777; }
+
+    .random-zone {
+      position: relative; min-height: 250px; background: #f8c6d7; border: 2px solid var(--ink);
+      padding: 25px; overflow: hidden; box-shadow: 7px 7px 0 var(--ink);
+    }
+    .random-zone p { max-width: 480px; line-height: 1.5; }
+    .pop-photo {
+      position: absolute; width: 145px; padding: 7px 7px 12px; background: white;
+      border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+      animation: pop .35s cubic-bezier(.2,1.6,.4,1) both;
+    }
+    .pop-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--lilac); }
+    .pop-photo span { display: block; font: 15px 'Patrick Hand', cursive; margin-top: 5px; }
+    @keyframes pop { from { opacity: 0; scale: .3; rotate: -15deg; } to { opacity: 1; scale: 1; } }
+
+    .little-message {
+      margin: 55px auto 30px; max-width: 720px; background: #c8baff; padding: 30px;
+      border: 2px solid var(--ink); box-shadow: 7px 7px 0 var(--ink); transform: rotate(.8deg);
+    }
+    .little-message h2 { font-family: 'Bungee', 'Fredoka', sans-serif; font-weight: 400; font-size: 34px; margin: 0 0 10px; }
+    .little-message p { font-size: 17px; line-height: 1.7; }
+    .music {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 15px;
+      background: #fff2ad; border: 2px solid var(--ink); padding: 16px; margin-top: 35px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .disc { width: 48px; height: 48px; border: 3px solid var(--ink); border-radius: 50%; background: repeating-radial-gradient(circle, #f48db1 0 4px, #292431 5px 7px); }
+    .music strong { display: block; }
+    .music small { font: 11px 'DM Mono', monospace; }
+    audio { width: min(330px, 100%); }
+    footer { text-align: center; margin-top: 55px; font: 12px 'DM Mono', monospace; }
+    .floaty { position: fixed; pointer-events: none; z-index: -1; opacity: .7; font-size: 28px; animation: drift 9s ease-in-out infinite; }
+    @keyframes drift { 50% { transform: translateY(-25px) rotate(20deg); } }
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 150%);
+      background: var(--ink); color: white; padding: 12px 18px; border-radius: 5px;
+      transition: transform .3s; z-index: 20; text-align: center; width: max-content; max-width: 90%;
+    }
+    .toast.show { transform: translate(-50%, 0); }
+    .surprise-section {
+      margin: 55px 0 35px; padding: 22px; position: relative;
+      background: #c9e7f1; border: 2px dashed var(--ink);
+      box-shadow: 6px 7px 0 var(--ink); transform: rotate(.45deg);
+    }
+    .surprise-section h2 {
+      font: 28px 'Bungee', sans-serif; margin: 0 0 8px;
+    }
+    .surprise-section > p { font: 19px 'Patrick Hand', cursive; margin: 0 0 17px; }
+    .surprise-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .surprise-buttons .btn:nth-child(3n+1) { background: #ff9fbd; transform: rotate(-1deg); }
+    .surprise-buttons .btn:nth-child(3n+2) { background: #ffe28d; transform: rotate(1.5deg); }
+    .surprise-buttons .btn:nth-child(3n) { background: #c9bbff; transform: rotate(-.5deg); }
+    .surprise-modal {
+      display: none; position: fixed; inset: 0; z-index: 50;
+      background: rgba(27,22,35,.82); padding: 20px;
+      align-items: center; justify-content: center;
+    }
+    .surprise-modal.open { display: flex; }
+    .surprise-box {
+      width: min(620px, 96vw); max-height: 90vh; overflow: auto;
+      background: #fff6df; border: 3px solid var(--ink); padding: 14px;
+      box-shadow: 9px 9px 0 #ff9fbd; transform: rotate(-.5deg); position: relative;
+    }
+    .surprise-box img, .surprise-box video {
+      display: block; width: 100%; max-height: 68vh; object-fit: contain;
+      background: #211d29; border: 2px solid var(--ink);
+    }
+    .surprise-box p { font: 22px 'Patrick Hand', cursive; margin: 10px 4px 2px; }
+    .surprise-close {
+      position: sticky; top: 0; float: right; z-index: 2;
+      border: 2px solid var(--ink); background: #ff9fbd; padding: 7px 12px;
+      font-weight: 800; box-shadow: 3px 3px 0 var(--ink);
+    }
+    @media (max-width: 650px) {
+      .haya-head { opacity: .22; }
+      .haya-head:nth-child(2), .haya-head:nth-child(4) { display: none; }
+      .surprise-section { padding: 17px; }
+      .surprise-buttons .btn { padding: 10px 12px; }
+    }
+
+    /* extra scrappy / handmade treatment */
+    body {
+      background:
+        radial-gradient(circle at 8% 18%, #ffc4d5 0 7%, transparent 7.5%),
+        radial-gradient(circle at 92% 44%, #c6b6ff 0 8%, transparent 8.5%),
+        repeating-linear-gradient(0deg, rgba(42,35,48,.025) 0 1px, transparent 1px 5px),
+        #fff0d7;
+    }
+    .page { max-width: 1060px; position: relative; z-index: 2; }
+    body { position: relative; }
+    .haya-backdrop {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .haya-head {
+      position: absolute; width: clamp(58px, 8vw, 112px); height: clamp(58px, 8vw, 112px);
+      object-fit: cover; border-radius: 50%; border: 3px solid #24202b;
+      box-shadow: 4px 4px 0 rgba(36,32,43,.75); opacity: .28;
+      filter: saturate(.9); animation: head-float 10s ease-in-out infinite;
+    }
+    .haya-head:nth-child(1) { top: 8%; left: 2%; transform: rotate(-13deg); }
+    .haya-head:nth-child(2) { top: 24%; right: 2%; width: 86px; height: 86px; animation-delay: -2s; }
+    .haya-head:nth-child(3) { top: 47%; left: 1%; width: 76px; height: 76px; animation-delay: -4s; }
+    .haya-head:nth-child(4) { top: 67%; right: 1%; width: 100px; height: 100px; animation-delay: -6s; }
+    .haya-head:nth-child(5) { top: 86%; left: 5%; width: 68px; height: 68px; animation-delay: -1s; }
+    .backdrop-doodle {
+      position: absolute; color: #e56a98; opacity: .5; font-family: 'Permanent Marker';
+      font-size: clamp(25px, 4vw, 54px); transform: rotate(-17deg);
+    }
+    .backdrop-doodle:nth-of-type(6) { top: 15%; left: 17%; }
+    .backdrop-doodle:nth-of-type(7) { top: 38%; right: 13%; color: #795bc3; transform: rotate(12deg); }
+    .backdrop-doodle:nth-of-type(8) { top: 58%; left: 12%; color: #e49a36; }
+    .backdrop-doodle:nth-of-type(9) { top: 78%; right: 15%; color: #5c9e82; transform: rotate(9deg); }
+    @keyframes head-float { 50% { translate: 0 -17px; rotate: 8deg; } }
+    .hero {
+      border-radius: 2px 25px 3px 17px;
+      box-shadow: 5px 7px 0 #24202b, 12px 13px 0 rgba(255,159,189,.65);
+      transform: rotate(-1.2deg);
+      background: #fff8e9;
+    }
+    .hero h1 {
+      font-family: 'Permanent Marker', 'Fredoka', sans-serif;
+      letter-spacing: -3px;
+      line-height: .98;
+      transform: rotate(-1deg);
+    }
+    .hero p { max-width: 610px; transform: rotate(.5deg); }
+    .hero:after { content: '!!!'; font-family: 'Bungee', sans-serif; font-size: 33px; right: 26px; top: 13px; transform: rotate(11deg); }
+    .section-title { margin-left: -8px; transform: rotate(-1deg); }
+    .section-title h2 { text-shadow: 2px 2px 0 #ffd0df; }
+    .chaos-note {
+      border-radius: 3px 14px 2px 9px;
+      box-shadow: 4px 4px 0 #24202b;
+      margin-right: 8%;
+      transform: rotate(-2deg);
+      background: #d7edc6;
+    }
+    .photo-card { border-radius: 1px; border-style: dashed; }
+    .photo-card:nth-child(2) { background: #fff4c9; }
+    .photo-card:nth-child(3) { background: #e8ddff; }
+    .photo-card:nth-child(4) { background: #dff2e0; }
+    .photo-card:nth-child(5) { background: #ffe0e9; }
+    .photo-card:nth-child(6) { background: #dff1f7; }
+    .photo-card p { font-size: 20px; }
+    .random-zone {
+      border-radius: 19px 2px 16px 3px;
+      background: #ffc4d5;
+      box-shadow: 4px 5px 0 #24202b;
+      transform: rotate(.7deg);
+      border-style: dashed;
+    }
+    .little-message {
+      border-radius: 3px 18px 2px 14px;
+      box-shadow: 5px 6px 0 #24202b, -7px 8px 0 #ffb45e;
+      background: #c9bbff;
+      transform: rotate(-1deg);
+    }
+    .little-message h2 { letter-spacing: -1px; }
+    .btn { border-radius: 2px 10px 3px 8px; }
+    .topline { margin-bottom: 14px; }
+    .music-player {
+      position: sticky;
+      top: 10px;
+      z-index: 15;
+      margin: 12px 0 25px auto;
+      width: min(620px, 100%);
+      border-radius: 3px 15px 4px 12px;
+      transform: rotate(.4deg);
+      padding: 10px 13px;
+      background: #fff0a9;
+      box-shadow: 4px 4px 0 #24202b;
+    }
+    .music-player .disc { flex: 0 0 42px; width: 42px; height: 42px; }
+    .music-player .track-copy { min-width: 115px; }
+    .music-player audio { flex: 1 1 210px; width: auto; height: 36px; }
+    .music-player small { display: block; }
+    footer {
+      display: inline-block;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%) rotate(1.5deg);
+      padding: 10px 14px;
+      background: #b9d9a8;
+      border: 2px dashed #24202b;
+      max-width: 95%;
+    }
+    @media (max-width: 650px) {
+      .music-player { gap: 9px; top: 5px; }
+      .music-player audio { flex-basis: 100%; }
+      .hero { transform: rotate(-.5deg); }
+      .section-title { margin-left: 0; }
+    }
+
+    @media (max-width: 650px) {
+      h1 { letter-spacing: -4px; }
+      .hero { margin-top: 35px; }
+      .photo-card:nth-child(n) { grid-column: span 6; margin: 8px 0; width: 100%; }
+      .photo-card:nth-child(7) { grid-column: span 6; width: 100%; }
+      .featured-together { width: 82%; }
+      .pop-photo { width: 112px; }
+      .random-zone { min-height: 300px; }
+      .featured-together { width: 94%; }
+    }
+
+
+    /* HAYA WALLPAPER: tiny photo cut-outs, doodles and nonsense in the margins */
+    body { position: relative; }
+    .page { position: relative; z-index: 2; }
+    .head-sticker-field { position: absolute; inset: 0; min-height: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
+    .head-sticker {
+      position: absolute; width: clamp(62px, 8vw, 112px); height: clamp(62px, 8vw, 112px);
+      object-fit: cover; object-position: center 30%; border: 4px solid #fff8e9;
+      outline: 2px dashed #292431; border-radius: 48% 52% 43% 57%;
+      box-shadow: 4px 5px 0 rgba(36,32,43,.35); opacity: .88;
+      filter: saturate(1.08); 
+    }
+    .hs1 { top: 190px; left: 1.5%; transform: rotate(-13deg); }
+    .hs2 { top: 650px; right: 1.2%; transform: rotate(12deg); width: 92px; height: 92px; }
+    .hs3 { top: 1110px; left: 1%; transform: rotate(9deg); }
+    .hs4 { top: 1590px; right: 1%; transform: rotate(-11deg); width: 100px; height: 100px; }
+    .hs5 { top: 2080px; left: 2%; transform: rotate(-8deg); }
+    .hs6 { top: 2580px; right: 2%; transform: rotate(14deg); width: 86px; height: 86px; }
+    .bg-doodle { position: absolute; z-index: 0; color: #30263b; font-family: 'Permanent Marker', cursive;
+      font-size: clamp(20px, 3vw, 36px); opacity: .58; transform: rotate(-12deg); }
+    .doodle1 { top: 420px; right: 5%; color: #e65e91; font-size: 48px; }
+    .doodle2 { top: 920px; left: 2%; color: #7b55c7; transform: rotate(12deg); }
+    .doodle3 { top: 1370px; right: 2%; font-size: 23px; color: #287f72; }
+    .doodle4 { top: 1820px; left: 3%; color: #d65c32; transform: rotate(9deg); }
+    .doodle5 { top: 2290px; right: 4%; color: #df5b9c; font-size: 55px; }
+    .doodle6 { top: 2800px; left: 2%; color: #6b55bc; }
+    .doodle7 { top: 3150px; right: 3%; color: #df5b9c; font-size: 48px; }
+    .doodle8 { top: 3500px; left: 3%; color: #277f72; font-size: 24px; }
+    .doodle9 { top: 3900px; right: 3%; color: #d65c32; }
+    .doodle10 { top: 4300px; left: 2%; color: #6b55bc; font-size: 28px; }
+    .hero, .music-player, .section-title, .gallery, .random-zone, .surprise-section, .little-message, footer {
+      position: relative; z-index: 2;
+    }
+    .photo-card:nth-child(1) { align-self: center; }
+    .photo-card:nth-child(1) img { min-height: 250px; }
+    .gallery { row-gap: 28px; }
+    .surprise-section { margin-top: 42px; }
+    @media (max-width: 650px) {
+      .head-sticker { width: 58px; height: 58px; opacity: .65; }
+      .hs1 { top: 250px; left: -8px; } .hs2 { top: 850px; right: -8px; }
+      .hs3 { top: 1450px; left: -8px; } .hs4 { top: 2100px; right: -8px; }
+      .hs5 { top: 2800px; left: -8px; } .hs6 { top: 3500px; right: -8px; }
+      .bg-doodle { opacity: .35; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="haya-heads" aria-hidden="true">
+    <span style="top:5%;left:8%">👩🏽‍🦱</span>
+    <span style="top:14%;left:82%">👩🏽‍🦱</span>
+    <span style="top:27%;left:3%">👩🏽‍🦱</span>
+    <span style="top:35%;left:92%">👩🏽‍🦱</span>
+    <span style="top:49%;left:11%">👩🏽‍🦱</span>
+    <span style="top:57%;left:86%">👩🏽‍🦱</span>
+    <span style="top:70%;left:4%">👩🏽‍🦱</span>
+    <span style="top:78%;left:94%">👩🏽‍🦱</span>
+    <span style="top:91%;left:20%">👩🏽‍🦱</span>
+    <span style="top:94%;left:72%">👩🏽‍🦱</span>
+    <span style="top:21%;left:48%">👩🏽‍🦱</span>
+    <span style="top:65%;left:55%">👩🏽‍🦱</span>
+  </div>
+  <div class="floaty" style="top:18%;left:4%">✿</div>
+  <div class="floaty" style="top:62%;right:5%;animation-delay:2s">♡</div>
+  <div class="floaty" style="top:85%;left:8%;animation-delay:4s">✧</div>
+
+  <main class="page">
+    <div class="topline">
+      <span class="tiny-sticker">THE HAYA EDITION</span>
+      <span>NO. 001 · VERY IMPORTANT DAY</span>
+    </div>
+    <section class="music music-player" aria-label="Birthday soundtrack">
+      <div class="disc"></div>
+      <div class="track-copy">
+        <strong>Na Ho Tum 🎧</strong>
+        <small id="musicStatus">birthday soundtrack · add na-ho-tum.mp3 to the main folder, then press play</small>
+      </div>
+      <!-- Browsers usually require a tap before audio can start. After pressing play, it keeps playing while scrolling. -->
+      <audio id="birthdayAudio" controls preload="none" loop>
+        <source src="na-ho-tum.mp3" type="audio/mpeg" />
+        Your browser does not support audio playback.
+      </audio>
+    </section>
+
+    <section class="hero">
+      <span class="eyebrow">breaking news / birthday alert</span>
+      <h1>Happy Birthday<br /><span>HAYAAAAAA</span></h1>
+      <p>since its ur birthday today i have to be a little nicer than usual so here we are 🙄🙃</p>
+      <span class="scribble">meow meow meow meow meow</span>
+      <div class="actions">
+        <button class="btn" onclick="popRandom()">CLICK FOR A SURPRISE ✿</button>
+        <button class="btn alt" onclick="showToast('Official birthday status: ICONIC. No further questions. ★')">VERY OFFICIAL BUTTON</button>
+      </div>
+    </section>
+
+    <div class="section-title">
+      <h2>The photo evidence</h2><span>100% unserious archive</span>
+    </div>
+    <div class="chaos-note">collection of random funny pictures of you becaue why not</div>
+
+    <div class="featured-together">
+      <img src="photos/us1.jpg" alt="A photo of the two birthday website co-stars">
+      <p>best picture in this whole entire website because i am in it 😎</p>
+      <small>MAIN EXHIBIT · DO NOT DELETE</small>
+    </div>
+
+    <section class="gallery" aria-label="Photo gallery">
+      <article class="photo-card">
+        <img src="photos/haya1.jpg" alt="Haya in a birthday hat">
+        <p>dumbbb</p><small>EXHIBIT A</small>
+      </article>
+      <article class="photo-card">
+        <img src="photos/haya2.jpg" alt="Haya making a peace sign">
+        <p>one picture of you being cute</p><small>EXHIBIT B</small>
+      </article>
+      <article class="photo-card">
+        <img src="photos/haya3.jpg" alt="Haya making a funny face">
+        <p>what the hell</p><small>EXHIBIT C</small>
+      </article>
+      <article class="photo-card">
+        <img src="photos/haya4.jpg" alt="Haya with a balloon">
+        <p>two balloons in one frame hehehehehe</p><small>EXHIBIT D</small>
+      </article>
+      <article class="photo-card">
+        <img src="photos/haya5.jpg" alt="Haya wearing a cap">
+        <p>can i pls pull ur nose ring 🥺</p><small>EXHIBIT E</small>
+      </article>
+      <article class="photo-card">
+        <img src="photos/haya6.jpg" alt="A silly car selfie">
+        <p>moti ajeeb</p><small>EXHIBIT F</small>
+      </article>
+      <article class="photo-card">
+        <img src="photos/haya7.jpg" alt="A candid selfie of Haya">
+        <p>hahahahahaha u look so stupid</p><small>EXHIBIT G</small>
+      </article>
+    </section>
+
+    <div class="section-title">
+      <h2>random random pictures</h2><span>staffed by one person</span>
+    </div>
+    <section class="random-zone" id="randomZone">
+      <h2>Press the button. Don't overthink it.</h2>
+      <p>great randome pictures of you being dumb and cute and stupid</p>
+      <button class="btn green" onclick="popRandom()">DEPLOY RANDOM PHOTO</button>
+    </section>
+
+    <section class="surprise-section">
+      <h2>IMPORTANT. PLEASE CLICK.</h2>
+      <p>i put buttons here for absolutely no reason. obviously you have to press them.</p>
+      <div class="surprise-buttons">
+        <button class="btn" onclick="openSurprise('image','photos/bonus_haya1.webp','Bitch i am not a cat i am cow mooooo')">PLEASE CLICK 1</button>
+        <button class="btn" onclick="openSurprise('video','videos/haya_surprise_1.mov','me being featured again yayyy so cool 😎')">PLEASE CLICK 2</button>
+        <button class="btn" onclick="openSurprise('image','photos/bonus_haya2.webp','biggest SAMII fan Ewwww 🤮')">PLEASE CLICK 3</button>
+        <button class="btn" onclick="openSurprise('video','videos/haya_surprise_2.mp4','ANOTHER VERY IMPORTANT DOCUMENTARY 🎬')">PLEASE CLICK 4</button>
+        <button class="btn" onclick="openSurprise('image','photos/bonus_together.jpeg','please keep ur tounge inside not ethical')">PLEASE CLICK 5</button>
+      </div>
+    </section>
+
+    <section class="little-message">
+      <span class="eyebrow">no but seriously</span>
+      <h2>Okay, but actually...</h2>
+      <p>Happy birthday HAYAA. I hope you have fun and enjoy ur birthday. pls continue your masti and keep me in the loop hahahahahahahahaha jk jk. but have a good dayyy enjoyyyy. 💗😭</p>
+      <span class="scribble">have the best day stupidddddd</span>
+    </section>
+
+
+
+    <footer>made by the greatest person youll ever know end of transmission</footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <div class="surprise-modal" id="surpriseModal" role="dialog" aria-modal="true" aria-label="Birthday surprise" onclick="if(event.target===this) closeSurprise()">
+    <div class="surprise-box">
+      <button class="surprise-close" onclick="closeSurprise()">CLOSE ✕</button>
+      <div id="surpriseContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const photos = [
+      { src: 'photos/haya1.jpg', caption: 'dumbbb 😭🎂' },
+      { src: 'photos/haya2.jpg', caption: 'one picture of you being cute 🥹✨' },
+      { src: 'photos/haya3.jpg', caption: 'what the hell 💀😭' },
+      { src: 'photos/haya4.jpg', caption: 'two balloons in one frame hehehehehe 🎈🎈' },
+      { src: 'photos/haya5.jpg', caption: 'can i pls pull ur nose ring 🥺👉👈' },
+      { src: 'photos/haya6.jpg', caption: 'moti ajeeb 🤨😭' },
+      { src: 'photos/haya7.jpg', caption: 'hahahahahaha u look so stupid 😭💗' },
+      { src: 'photos/us1.jpg', caption: 'best picture in this whole entire website because i am in it 😎' },
+      { src: 'photos/bonus_haya1.webp', caption: 'bonus haya content 😭📸' },
+      { src: 'photos/bonus_haya2.webp', caption: 'caught in 4k again 🤨💗' },
+      { src: 'photos/bonus_together.jpeg', caption: 'additional evidence of our nonsense 😎🫡' }
+    ];
+
+    function openSurprise(type, src, caption) {
+      const modal = document.getElementById('surpriseModal');
+      const content = document.getElementById('surpriseContent');
+      content.innerHTML = '';
+      let media;
+      if (type === 'video') {
+        media = document.createElement('video');
+        media.src = src;
+        media.controls = true;
+        media.playsInline = true;
+        media.preload = 'metadata';
+      } else {
+        media = document.createElement('img');
+        media.src = src;
+        media.alt = caption;
+      }
+      const note = document.createElement('p');
+      note.textContent = caption;
+      content.append(media, note);
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (type === 'video') {
+        const playPromise = media.play();
+        if (playPromise && playPromise.catch) playPromise.catch(() => {});
+      }
+    }
+
+    function closeSurprise() {
+      const modal = document.getElementById('surpriseModal');
+      const video = modal.querySelector('video');
+      if (video) { video.pause(); video.currentTime = 0; }
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeSurprise();
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function popRandom() {
+      const zone = document.getElementById('randomZone');
+      const item = photos[Math.floor(Math.random() * photos.length)];
+      const card = document.createElement('div');
+      card.className = 'pop-photo';
+      card.style.left = (Math.random() * 68 + 3) + '%';
+      card.style.top = (Math.random() * 48 + 43) + 'px';
+      card.style.transform = `rotate(${Math.random() * 18 - 9}deg)`;
+
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.caption;
+      img.onerror = () => {
+        img.remove();
+        card.style.background = 'linear-gradient(135deg,#ff9fbd,#b9a5ff)';
+        card.style.height = '110px';
+      };
+      const caption = document.createElement('span');
+      caption.textContent = item.caption;
+      card.append(img, caption);
+      zone.appendChild(card);
+
+      // Keep the surprise area from getting too crowded.
+      const cards = zone.querySelectorAll('.pop-photo');
+      if (cards.length > 5) cards[0].remove();
+    }
+
+    const birthdayAudio = document.getElementById('birthdayAudio');
+    const musicStatus = document.getElementById('musicStatus');
+    birthdayAudio.addEventListener('play', () => { musicStatus.textContent = 'playing while you explore ✿'; });
+    birthdayAudio.addEventListener('pause', () => { musicStatus.textContent = 'paused · press play when ready'; });
+    birthdayAudio.addEventListener('error', () => {
+      musicStatus.textContent = 'song file missing — add na-ho-tum.mp3 beside index.html';
+    });
+    birthdayAudio.addEventListener('loadedmetadata', () => {
+      musicStatus.textContent = 'readyyy · press play ✿';
+    });
+
+    // A small surprise appears after a moment, but the visitor can still trigger more.
+    setTimeout(() => showToast('Psst. It is Haya Day. Act accordingly. ✿'), 1800);
+  </script>
+</body>
+</html>
